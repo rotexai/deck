@@ -12,6 +12,10 @@ export const en = {
     slideLabel: 'Slide {n} of {total}',
     // The language button (top right) names the language it switches to.
     switchTo: 'Switch to Vietnamese',
+    // Phone mode's bottom bar (spec 261127): Previous and Next move one step, as the arrow keys do.
+    nav: 'Slides',
+    prev: 'Previous',
+    next: 'Next',
     // Narrated investor view (spec 261117): play button, script sidebar, AI-voice disclosure.
     narrator: {
       listen: 'Listen · about {min} min',

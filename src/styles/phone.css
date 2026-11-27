@@ -1,0 +1,229 @@
+/* Phone mode (spec 261127). Deck.tsx sets [data-phone] on the viewport from PHONE_QUERY (src/deck/phone.ts), so no
+   media query here repeats it. The stage is not zoomed: the control bar, the slide and the navigation bar stack, and
+   each slide reflows its own components into one scrolling column. Colours only through tokens (R9). */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Engine (R1-R3) */
+.viewport[data-phone] { display: flex; flex-direction: column; place-items: stretch; }
+[data-phone] .stage { width: auto; height: auto; flex: 1 1 auto; min-height: 0; touch-action: pan-y pinch-zoom; }
+[data-phone] .slide { display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+[data-phone] .sl-pad {
+  position: relative; inset: auto; flex: 1 0 auto; align-self: center; width: 100%; max-width: 720px;
+  gap: 24px; padding: 20px 20px 28px;
+}
+[data-phone] .chrome {
+  position: static; align-self: center; width: 100%; max-width: 720px; padding: 0 20px 20px;
+  font-size: 11px; line-height: 1.5;
+}
+[data-phone] .chrome .num, [data-phone] .slide .progress { display: none; }
+
+/* Top bar: Script on the left; Play and EN/VI on the right, all at least 44px (R2). The title slide's
+   "Listen · about N min" pill fits on one line down to 360px; narrower, it ends in an ellipsis. */
+[data-phone] .deck-controls {
+  position: relative; top: auto; right: auto; z-index: 5; flex: none; gap: 6px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+}
+[data-phone] .deck-btn { height: 44px; min-width: 44px; gap: 6px; padding: 0 12px 0 10px; font-size: 12px; letter-spacing: 0.02em; }
+[data-phone] .deck-icon { width: 20px; height: 20px; }
+[data-phone] .script-btn { width: 44px; margin-right: auto; padding: 0; }
+[data-phone] .script-btn > span { display: none; }
+[data-phone] .coach-anchor { min-width: 0; }
+[data-phone] .play-btn { width: 44px; padding: 0; }
+[data-phone] .play-btn[data-pill] { width: auto; max-width: 100%; gap: 4px; padding: 0 10px 0 8px; }
+[data-phone] .play-btn[data-pill] > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-phone] .lang-switch { flex: none; padding: 4px; font-size: 13px; letter-spacing: 0.1em; }
+[data-phone] .lang-switch span { padding: 11px 10px; }
+
+/* The coach mark spans the screen under the bar instead of hanging off the Play button (R11). */
+[data-phone] .coach, [data-phone] .coach:not([data-wide]) {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 72px); left: 16px; right: 16px;
+  width: auto; margin: 0; padding: 14px 16px; font-size: 15px;
+}
+[data-phone] .coach::before { display: none; }
+
+/* Bottom bar: Previous, NN / total, Next over the progress line (R3). */
+.phone-nav {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.nav-track { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--s-track); }
+.nav-track i { display: block; height: 100%; background: var(--s-fill); transition: width 400ms var(--out-cubic); }
+.nav-count { font: 500 14px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--s-muted); font-variant-numeric: tabular-nums; }
+[data-phone] .nav-btn { width: 64px; padding: 0; }
+[data-phone] .nav-btn:last-child { color: var(--s-bg); background: var(--s-fg); border-color: var(--s-fg); }
+[data-phone] .nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* Script: half the dynamic height as a bottom sheet; a side panel in landscape so the slide keeps its height (R10). */
+.script[data-phone] { height: 50vh; height: 50dvh; }
+.viewport[data-phone][data-script] { bottom: 50vh; bottom: 50dvh; }
+@media (orientation: landscape) {
+  .script[data-phone] {
+    top: 0; left: auto; width: min(360px, 45vw); height: auto;
+    border-top: 0; border-left: 1px solid var(--s-line);
+  }
+  .viewport[data-phone][data-script] { right: min(360px, 45vw); bottom: 0; }
+}
+
+/* Shared type */
+[data-phone] .head { gap: 12px; }
+[data-phone] .kicker { font-size: 12px; letter-spacing: 0.12em; }
+[data-phone] .h1 { font-size: 46px; line-height: 1.02; letter-spacing: -0.03em; }
+[data-phone] .h2, [data-phone] .h2.x84, [data-phone] .h2.x88 { font-size: 30px; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+[data-phone] .lead { font-size: 18px; line-height: 1.45; }
+[data-phone] .card-title { font-size: 20px; }
+[data-phone] .card-body { font-size: 15px; line-height: 1.5; }
+[data-phone] .panel-label { font-size: 11px; }
+[data-phone] .glass { border-radius: 14px; }
+[data-phone] .grow { display: none; }
+/* Placeholder slots are 0.82em of their line; keep them readable inside small mono labels. */
+[data-phone] .slot { font-size: max(11px, 0.82em); }
+
+/* 01 Title: the QR codes are no use on the phone that would scan them; the cards stay as links (R8). */
+[data-phone] .title { gap: 28px; padding: 24px 20px 28px; }
+[data-phone] .brand { gap: 12px; }
+[data-phone] .brand .mark { width: 40px; height: 40px; }
+[data-phone] .wordmark { font-size: 26px; }
+[data-phone] .title-main { flex-grow: 0; gap: 18px; max-width: none; }
+[data-phone] .title-scan { position: static; width: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+[data-phone] .title-scan .kicker, [data-phone] .qr-card .qr { display: none; }
+[data-phone] .qr-card { align-items: stretch; border-radius: 12px; }
+[data-phone] .qr-band { gap: 8px; padding: 9px 12px; font-size: 11px; }
+[data-phone] .qr-cta { padding: 12px 12px 0; font-size: 16px; text-align: left; }
+[data-phone] .qr-url { padding: 2px 12px 12px; font-size: 13px; overflow-wrap: anywhere; }
+
+/* 02 The shop */
+[data-phone] .shop { display: flex; flex-direction: column; gap: 28px; }
+[data-phone] .shop-left { gap: 18px; }
+[data-phone] .quote { font-size: 19px; line-height: 1.5; }
+[data-phone] .shop-clock { font-size: 15px; }
+[data-phone] .receipt { width: 100%; gap: 10px; padding: 24px 20px 28px; font-size: 14px; }
+[data-phone] .rc-row { gap: 12px; }
+[data-phone] .rc-row > :last-child { text-align: right; }
+[data-phone] .rc-note { font-size: 12px; }
+
+/* 03 Problem: the bar rows keep their 52px pitch (Problem.tsx moves them in px); labels take two lines. */
+[data-phone] .problem-grid { display: flex; flex-direction: column; gap: 32px; }
+[data-phone] .chart { gap: 12px; }
+[data-phone] .chart-label { margin-bottom: 0; font-size: 15px; }
+[data-phone] .bar-row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 30px; gap: 10px; font-size: 13px; line-height: 1.2; }
+[data-phone] .bar-row .track, [data-phone] .bar-row .fill { height: 18px; }
+[data-phone] .chip-row { flex-wrap: wrap; gap: 8px 10px; margin-top: 8px; font-size: 13px; }
+[data-phone] .chip-from, [data-phone] .chip-to { padding: 5px 10px; }
+[data-phone] .cards { gap: 20px; }
+[data-phone] .rule-card { gap: 6px; padding-top: 14px; }
+
+/* 04 Market: the 817 dots shrink to the column width. */
+[data-phone] .market-row { flex-grow: 0; flex-direction: column; align-items: stretch; gap: 24px; }
+[data-phone] .market-left { width: auto; gap: 10px; }
+[data-phone] .figure { font-size: 56px; }
+[data-phone] .caption { min-height: calc(17px * 1.4 * 3); font-size: 17px; }
+[data-phone] .aside { font-size: 14px; }
+[data-phone] .dots { grid-template-columns: repeat(43, minmax(0, 1fr)); gap: 2px; }
+[data-phone] .dot { width: auto; height: auto; aspect-ratio: 1; }
+
+/* 05 Solution: the three panels stack; the arrows turn downwards. */
+[data-phone] .glow { left: -160px; top: -220px; width: 640px; height: 480px; }
+[data-phone] .sol-grid { flex-grow: 0; display: flex; flex-direction: column; gap: 4px; }
+[data-phone] .panel { gap: 12px; padding: 18px; }
+[data-phone] .prompt { font-size: 15px; }
+[data-phone] .sol-arrow { height: 32px; font-size: 24px; rotate: 90deg; }
+[data-phone] .flow { gap: 6px; }
+[data-phone] .wf-node { padding: 10px 14px; border-radius: 10px; font-size: 15px; }
+[data-phone] .flow-arrow { font-size: 14px; line-height: 1; }
+[data-phone] .version { font-size: 20px; }
+[data-phone] .diff { font-size: 13px; white-space: pre-wrap; }
+[data-phone] .approve { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+
+/* 06 Demo: the film spans the column at 16:9 with native controls (R9). */
+[data-phone] .demo-row { flex-grow: 0; flex-direction: column; align-items: stretch; gap: 20px; }
+[data-phone] .film { width: auto; gap: 10px; }
+[data-phone] .sim-label { padding: 4px 10px; font-size: 12px; }
+[data-phone] .film video, [data-phone] .film img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; }
+[data-phone] .chapters { gap: 12px; padding-top: 0; }
+[data-phone] .chapters ol { gap: 10px; }
+[data-phone] .chapters li { grid-template-columns: 48px 1fr; gap: 10px; font-size: 15px; }
+[data-phone] .chapters time { font-size: 13px; line-height: 1.5; }
+
+/* 07 How it works: describe, workflows and app in a column joined by downward flows; MCP last. */
+[data-phone] .how-grid { flex-grow: 0; display: flex; flex-direction: column; align-items: stretch; }
+[data-phone] .how-box { gap: 8px; padding: 18px; }
+[data-phone] .how-box .card-title { font-size: 20px; }
+[data-phone] .how-up { display: none; }
+[data-phone] .how-mcp { margin-top: 20px; }
+[data-phone] .how-grid > .flow-line.h { align-self: center; width: 2px; height: 36px; margin: 6px 0; }
+[data-phone] .how-grid > .flow-line.h .head { top: auto; right: auto; bottom: -2px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+[data-phone] .how-grid > .flow-line.h .flow-dot { top: 0; left: 50%; margin: -5px 0 0 -5px; animation-name: flow-down; }
+@keyframes flow-down { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+
+/* 08 Why now */
+[data-phone] .why-grid { flex-grow: 0; display: flex; flex-direction: column; gap: 14px; }
+[data-phone] .why-card { gap: 10px; padding: 20px; }
+[data-phone] .why-card .card-title { font-size: 20px; }
+[data-phone] .why-card .card-body { font-size: 15px; }
+[data-phone] .card-source { font-size: 11px; }
+[data-phone] .chip { padding: 4px 10px; font-size: 12px; }
+
+/* 09 Competition: the map becomes a 2×2 grid, the axes labelled above, below and under it. */
+[data-phone] .matrix {
+  flex-grow: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  grid-template-areas: 'up up' 'tl tr' 'bl br' 'down down' 'left right';
+}
+[data-phone] .axis-v, [data-phone] .axis-h { display: none; }
+[data-phone] .ax { position: static; transform: none; padding: 0; background: none; font-size: 11px; letter-spacing: 0.06em; }
+[data-phone] .ax.up { grid-area: up; }
+[data-phone] .ax.down { grid-area: down; }
+[data-phone] .ax.left { grid-area: left; }
+[data-phone] .ax.right { grid-area: right; text-align: right; }
+[data-phone] .q-card { position: static; width: auto; gap: 6px; padding: 14px; }
+[data-phone] .q-card .card-title { font-size: 16px; }
+[data-phone] .q-card .card-body, [data-phone] .q-names { font-size: 13px; }
+[data-phone] .q-tl { grid-area: tl; }
+[data-phone] .q-tr { grid-area: tr; }
+[data-phone] .q-bl { grid-area: bl; }
+[data-phone] .q-br { grid-area: br; }
+
+/* 10 Business model */
+[data-phone] .biz-grid { flex-grow: 0; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+[data-phone] .biz-card { min-height: 0; gap: 10px; padding: 20px; }
+[data-phone] .biz-value { font-size: 22px; }
+
+/* 11 Traction: the timeline runs down the left edge. */
+[data-phone] .tl-line { top: 8px; right: auto; bottom: 8px; left: 10px; width: 2px; height: auto; transform-origin: top; animation-name: tl-draw-v; }
+@keyframes tl-draw-v { from { transform: scaleY(0); } }
+[data-phone] .tl-list { display: flex; flex-direction: column; gap: 22px; }
+[data-phone] .tl-item { position: relative; gap: 4px; padding-left: 36px; }
+[data-phone] .tl-dot { position: absolute; top: 2px; left: 0; margin: 0; }
+[data-phone] .tl-date { font-size: 12px; line-height: 26px; }
+[data-phone] .tl-item .card-title { font-size: 19px; }
+[data-phone] .metrics { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 24px; }
+[data-phone] .metric { gap: 4px; }
+[data-phone] .metric-value { font-size: 20px; }
+
+/* 12 Team: kicker and headline, then the portrait, then the story. */
+[data-phone] .team { flex-direction: column; align-items: stretch; gap: 14px; }
+[data-phone] .team-text { display: contents; }
+[data-phone] .portrait { order: 1; width: min(100%, 300px); height: auto; aspect-ratio: 3 / 4; margin: 8px 0; border-radius: 14px; }
+[data-phone] .team .person, [data-phone] .team .origin, [data-phone] .team .later { order: 2; }
+[data-phone] .person { font-size: 16px; }
+[data-phone] .origin { font-size: 18px; line-height: 1.5; }
+[data-phone] .team-link { font-size: 14px; overflow-wrap: anywhere; }
+
+/* 13 The ask: the labels become a 2×2 legend keyed to the bar's colours. */
+[data-phone] .funds { gap: 14px; }
+[data-phone] .ask-total { align-self: flex-start; font-size: 12px; }
+[data-phone] .ask-total b { margin-left: 8px; font-size: 22px; }
+[data-phone] .fund-bar { height: 44px; border-radius: 10px; }
+[data-phone] .fund-labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+/* Ask.tsx sizes each label to its share of the bar inline; the legend ignores that. */
+[data-phone] .fund-label, [data-phone] .fund-label + .fund-label { position: relative; width: auto !important; gap: 2px; padding-left: 18px; }
+[data-phone] .fund-label::before { content: ''; position: absolute; top: 6px; left: 0; width: 10px; height: 10px; border-radius: 3px; }
+[data-phone] .fund-label:nth-child(1)::before { background: var(--s-fill); }
+[data-phone] .fund-label:nth-child(2)::before { background: var(--orange); }
+[data-phone] .fund-label:nth-child(3)::before { background: var(--cyan); }
+[data-phone] .fund-label:nth-child(4)::before { background: var(--s-seg-last); }
+[data-phone] .fund-label .amt { font-size: 18px; }
+[data-phone] .fund-label .use { font-size: 14px; }
+[data-phone] .milestones { flex-grow: 0; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 24px; }
+[data-phone] .milestone .when { font-size: 12px; }
+[data-phone] .milestone .what { font-size: 17px; }

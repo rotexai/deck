@@ -9,6 +9,8 @@ import { useCueFx } from './cueFx'
 import { CoachMark, PlayButton, ScriptPanel, ScriptToggle } from './Narration'
 import { Narrator, NarratorContext } from './narrator'
 import { indexFromHash, KEYS_NEXT, KEYS_PREV, next, pad2, prev, type Pos } from './nav'
+import { usePhone, useRevealScroll, useTouchNav } from './phone'
+import { PhoneNav } from './PhoneNav'
 import { Txt } from './Text'
 import type { Enter, SlideDef } from './types'
 
@@ -38,14 +40,16 @@ interface FrameProps {
   print: boolean
   enter: Enter
   state: 'in' | 'out' | 'print'
+  phone?: boolean
 }
 
 /** One slide plus its chrome (R7): source line bottom left, NN / total bottom right, progress bar. */
-function Frame({ def, n, total, step, active, still, print, enter, state }: FrameProps) {
+function Frame({ def, n, total, step, active, still, print, enter, state, phone = false }: FrameProps) {
   const C = def.Component
   const copy = useContent()
   const ref = useRef<HTMLElement>(null)
   useCueFx(ref, def, n - 1, step, active && !print)
+  useRevealScroll(ref, step, active && phone, still)
   return (
     <section
       ref={ref}
@@ -90,6 +94,7 @@ export function Deck({ slides = SLIDES }: { slides?: SlideDef[] }) {
   }))
   const [script, setScript] = useState(() => new URLSearchParams(window.location.search).has('script'))
   const zoom = useFit(script)
+  const phone = usePhone()
   const reduced = useReducedMotion()
   const { lang } = useLang()
 
@@ -140,6 +145,19 @@ export function Deck({ slides = SLIDES }: { slides?: SlideDef[] }) {
     }
   }, [go, steps, total])
 
+  // Phone mode (spec 261127): taps and the bottom bar move one step; swipes change slide (R3-R5).
+  const stage = useRef<HTMLDivElement>(null)
+  const stepBy = useCallback((dir: 1 | -1) => go((p) => (dir > 0 ? next(p, steps) : prev(p, steps)), null), [go, steps])
+  const slideBy = useCallback(
+    (dir: 1 | -1) =>
+      go((p) => {
+        if (dir > 0) return p.index < total - 1 ? { index: p.index + 1, step: 0 } : p
+        return p.index > 0 ? { index: p.index - 1, step: steps[p.index - 1] - 1 } : { index: 0, step: 0 }
+      }, null),
+    [go, steps, total],
+  )
+  useTouchNav(stage, phone, { step: stepBy, slide: slideBy })
+
   // The hash follows the slide without adding history entries (R4).
   useEffect(() => {
     const hash = `#${view.pos.index + 1}`
@@ -157,48 +175,83 @@ export function Deck({ slides = SLIDES }: { slides?: SlideDef[] }) {
   const cur = slides[view.pos.index]
   const { played } = useSyncExternalStore(narrator.subscribe, narrator.getState, narrator.getState)
   const coach = useCoach(script || played)
+  const frames = (
+    <>
+      {view.out && (
+        <Frame
+          key={view.out.visit}
+          def={slides[view.out.pos.index]}
+          n={view.out.pos.index + 1}
+          total={total}
+          step={view.out.pos.step}
+          active={false}
+          still={reduced}
+          print={false}
+          enter={view.out.enter}
+          state="out"
+          phone={phone}
+        />
+      )}
+      <Frame
+        key={view.visit}
+        def={cur}
+        n={view.pos.index + 1}
+        total={total}
+        step={view.pos.step}
+        active
+        still={reduced}
+        print={false}
+        enter={view.enter}
+        state="in"
+        phone={phone}
+      />
+      {coach && <div className="coach-dim" aria-hidden="true" />}
+    </>
+  )
+  const controls = (
+    <div className="deck-controls" data-coach={coach || undefined}>
+      <ScriptToggle open={script} onToggle={() => setScript((o) => !o)} coach={coach} />
+      <span className="coach-anchor">
+        <PlayButton wide={view.pos.index === 0} coach={coach} />
+        {coach && <CoachMark wide={view.pos.index === 0 && !played} />}
+      </span>
+      <LangSwitch />
+    </div>
+  )
+  const last = slides.length - 1
   return (
     <NarratorContext.Provider value={narrator}>
-      <main className={`viewport ${cur.theme}`} data-slide={view.pos.index + 1} data-step={view.pos.step} data-script={script || undefined}>
-        <div className="stage" style={{ zoom }}>
-          {view.out && (
-            <Frame
-              key={view.out.visit}
-              def={slides[view.out.pos.index]}
-              n={view.out.pos.index + 1}
+      <main
+        className={`viewport ${cur.theme}`}
+        data-slide={view.pos.index + 1}
+        data-step={view.pos.step}
+        data-script={script || undefined}
+        data-phone={phone || undefined}
+      >
+        {phone ? (
+          // Phone mode (spec 261127 R1): no zoom; the controls and the navigation sit outside the slide at full size.
+          <>
+            {controls}
+            <div className="stage" ref={stage}>
+              {frames}
+            </div>
+            <PhoneNav
+              n={view.pos.index + 1}
               total={total}
-              step={view.out.pos.step}
-              active={false}
-              still={reduced}
-              print={false}
-              enter={view.out.enter}
-              state="out"
+              first={view.pos.index === 0 && view.pos.step === 0}
+              last={view.pos.index === last && view.pos.step === steps[last] - 1}
+              onPrev={() => stepBy(-1)}
+              onNext={() => stepBy(1)}
             />
-          )}
-          <Frame
-            key={view.visit}
-            def={cur}
-            n={view.pos.index + 1}
-            total={total}
-            step={view.pos.step}
-            active
-            still={reduced}
-            print={false}
-            enter={view.enter}
-            state="in"
-          />
-          {coach && <div className="coach-dim" aria-hidden="true" />}
-          <div className="deck-controls" data-coach={coach || undefined}>
-            <ScriptToggle open={script} onToggle={() => setScript((o) => !o)} coach={coach} />
-            <span className="coach-anchor">
-              <PlayButton wide={view.pos.index === 0} coach={coach} />
-              {coach && <CoachMark wide={view.pos.index === 0 && !played} />}
-            </span>
-            <LangSwitch />
+          </>
+        ) : (
+          <div className="stage" style={{ zoom }}>
+            {frames}
+            {controls}
           </div>
-        </div>
+        )}
       </main>
-      {script && <ScriptPanel slides={slides} pos={view.pos} theme={cur.theme} onClose={() => setScript(false)} />}
+      {script && <ScriptPanel slides={slides} pos={view.pos} theme={cur.theme} phone={phone} onClose={() => setScript(false)} />}
     </NarratorContext.Provider>
   )
 }

@@ -92,7 +92,19 @@ export function CoachMark({ wide }: { wide: boolean }) {
 const plain = (s: string) => s.replace(/\*/g, '')
 
 /** The whole script, one paragraph per step; the current step is highlighted and kept in view (R19-R22, R25). */
-export function ScriptPanel({ slides, pos, theme, onClose }: { slides: SlideDef[]; pos: Pos; theme: string; onClose: () => void }) {
+export function ScriptPanel({
+  slides,
+  pos,
+  theme,
+  phone = false,
+  onClose,
+}: {
+  slides: SlideDef[]
+  pos: Pos
+  theme: string
+  phone?: boolean
+  onClose: () => void
+}) {
   const copy = useContent()
   const c = copy.deck.narrator
   const n = useNarrator()
@@ -108,6 +120,7 @@ export function ScriptPanel({ slides, pos, theme, onClose }: { slides: SlideDef[
     <aside
       id="deck-script"
       className={`script ${theme}`}
+      data-phone={phone || undefined}
       aria-label={c.script}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose()

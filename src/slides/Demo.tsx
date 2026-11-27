@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useContent, useLang } from '../content'
 import { useNarrator, useNarratorState } from '../deck/narrator'
+import { usePhone } from '../deck/phone'
 import { Headline } from '../deck/Text'
 import type { SlideProps } from '../deck/types'
 
@@ -17,6 +18,7 @@ export function DemoSlide({ active, still, print }: SlideProps) {
   const { lang } = useLang()
   const ref = useRef<HTMLVideoElement>(null)
   const narrator = useNarrator()
+  const phone = usePhone()
   const { status, phase } = useNarratorState()
   const narrated = status === 'playing' || status === 'paused'
   useEffect(() => {
@@ -59,7 +61,8 @@ export function DemoSlide({ active, still, print }: SlideProps) {
               muted
               playsInline
               preload="auto"
-              controls={still}
+              // Phone mode has no keyboard to pause or replay it (spec 261127 R9).
+              controls={still || phone}
               onEnded={() => narrator?.videoEnded()}
             >
               <track kind="captions" src={c.video.captions} srcLang={lang} label={c.video.captionsLabel} default />

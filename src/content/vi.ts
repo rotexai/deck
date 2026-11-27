@@ -8,6 +8,9 @@ export const vi: Content = {
     locale: 'vi-VN',
     slideLabel: 'Trang {n} / {total}',
     switchTo: 'Chuyển sang tiếng Anh',
+    nav: 'Trang',
+    prev: 'Trước',
+    next: 'Tiếp theo',
     narrator: {
       listen: 'Nghe · khoảng {min} phút',
       play: 'Phát bài thuyết trình bằng giọng AI',

@@ -5,6 +5,7 @@ import { LangProvider } from './deck/Lang'
 import './styles/tokens.css'
 import './styles/deck.css'
 import './styles/slides.css'
+import './styles/phone.css'
 
 const print = new URLSearchParams(window.location.search).has('print')
 
