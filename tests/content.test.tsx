@@ -29,8 +29,8 @@ describe('R29 sources', () => {
 describe('R30 placeholder slots', () => {
   it('every missing fact renders as a slot, and no bracketed text renders outside one', () => {
     const { container } = render(<PrintDeck />)
+    // Every fact may be filled (2026-11-30), so zero slots is valid; any that come back must render as slots.
     const wanted = strings(en).flatMap((s) => s.match(SLOT) ?? [])
-    expect(wanted.length).toBeGreaterThan(0)
     const slots = [...container.querySelectorAll('.slot')].map((e) => e.textContent)
     for (const w of wanted) expect(slots, w).toContain(w)
 

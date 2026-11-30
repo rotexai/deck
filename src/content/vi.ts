@@ -294,44 +294,48 @@ export const vi: Content = {
     kicker: 'Mô hình kinh doanh',
     headline: 'Mỗi cửa hàng trả cho *ứng dụng riêng*.',
     cards: [
-      { title: 'Giá mỗi cửa hàng', value: '[Giá mỗi cửa hàng]', body: '[Gói bao gồm những gì]' },
+      {
+        title: 'Giá mỗi cửa hàng',
+        value: '299.000 đến 1.199.000 ₫ mỗi tháng',
+        body: 'Có gói miễn phí để dùng thử; gói Plus, Gold và Diamond thêm dự án, số thành viên nhóm và lượt yêu cầu AI.',
+      },
       {
         title: 'Thanh toán',
-        value: '[Chu kỳ thanh toán]',
+        value: 'Hàng tháng, bằng VND',
         body: 'Gói được thanh toán trên cổng; gói bắt đầu khi hóa đơn đầu tiên được trả.',
       },
       {
         title: 'Kho mẫu',
-        value: '[Tỷ lệ chia doanh thu từ mẫu]',
-        body: 'Chủ cửa hàng có thể bắt đầu từ một dự án đã đăng rồi điều chỉnh.',
+        value: 'Miễn phí trong giai đoạn đầu',
+        body: 'Chủ cửa hàng bắt đầu từ một dự án đã đăng rồi điều chỉnh. Mẫu trả phí và tỷ lệ chia doanh thu sẽ đến sau.',
       },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'Mô hình này đơn giản: [[focus:card0]]mỗi cửa hàng trả tiền cho ứng dụng của riêng mình. [[focus:card1]]Các gói dịch vụ được thu phí trên cổng thông tin, và một gói chỉ bắt đầu sau khi hóa đơn đầu tiên được thanh toán. [[focus:card2]]Chủ cửa hàng cũng có thể bắt đầu từ một dự án đã xuất bản trên chợ dự án, rồi điều chỉnh cho hợp với cửa hàng của mình.',
+      'Mô hình này đơn giản: [[focus:card0]]mỗi cửa hàng trả tiền cho ứng dụng của riêng mình, từ 299 nghìn đến 1 triệu 199 nghìn đồng mỗi tháng, và có gói miễn phí để dùng thử. [[focus:card1]]Các gói dịch vụ được thanh toán hàng tháng trên cổng thông tin, và một gói chỉ bắt đầu sau khi hóa đơn đầu tiên được thanh toán. [[focus:card2]]Chủ cửa hàng cũng có thể bắt đầu từ một dự án đã xuất bản trên chợ dự án, rồi điều chỉnh cho hợp với cửa hàng của mình. Mẫu hiện miễn phí; mẫu trả phí sẽ đến sau.',
     ],
-    source: 'Giá và điều khoản là chỗ trống cho đến khi được xác định',
+    source: 'Giá theo danh mục gói RotexAI đang hoạt động: Miễn phí, Plus, Gold và Diamond, thanh toán hàng tháng bằng VND',
   },
 
   traction: {
     kicker: 'Kết quả đạt được',
     headline: 'Đang vận hành thật *hôm nay*.',
     milestones: [
-      { date: '[ngày]', title: 'Cổng ứng dụng', body: 'Mô tả, xem lại kế hoạch, xây và chạy ứng dụng' },
+      { date: '05/2026', title: 'Cổng ứng dụng', body: 'Mô tả, xem lại kế hoạch, xây và chạy ứng dụng' },
       { date: '19/10/2026', title: 'Quyền truy cập nhóm', body: 'Quyền đọc, ghi, chạy và xóa theo từng đối tượng' },
       { date: '26/10/2026', title: 'Kho mẫu', body: 'Bắt đầu từ một dự án đã đăng' },
       { date: '14/11/2026', title: 'Đăng qua MCP', body: 'Trợ lý lập trình AI đăng một ứng dụng; chủ cửa hàng xác nhận' },
     ],
     metrics: [
-      { label: 'Cửa hàng đang dùng', value: '[số liệu]' },
-      { label: 'Ứng dụng đã xây', value: '[số liệu]' },
-      { label: 'Doanh thu hàng tháng', value: '[số liệu]' },
+      { label: 'Giai đoạn', value: 'MVP, đang vận hành' },
+      { label: 'Cửa hàng trả phí', value: 'Trước ra mắt' },
+      { label: 'Doanh thu hàng tháng', value: 'Chưa có doanh thu' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'RotexAI đã được đưa vào vận hành thực tế ngay hôm nay. [[focus:m0]]Trên cổng thông tin, chủ cửa hàng mô tả cửa hàng, kiểm tra gói dịch vụ, rồi xây dựng và chạy ứng dụng. [[focus:m1]]Quyền truy cập theo nhóm, với quyền đọc, ghi, chạy và xóa trên từng đối tượng, ra mắt ngày 19 tháng 10 năm 2026. [[focus:m2]]Chợ dự án ra mắt sau đó, vào ngày 26 tháng 10. [[focus:m3]]Và từ ngày 14 tháng 11, một tác nhân lập trình AI có thể xuất bản ứng dụng qua MCP, với sự xác nhận của chủ cửa hàng.',
+      'RotexAI đã được đưa vào vận hành thực tế ngay hôm nay. [[focus:m0]]Từ tháng 5 năm 2026, trên cổng thông tin, chủ cửa hàng mô tả cửa hàng, kiểm tra gói dịch vụ, rồi xây dựng và chạy ứng dụng. [[focus:m1]]Quyền truy cập theo nhóm, với quyền đọc, ghi, chạy và xóa trên từng đối tượng, ra mắt ngày 19 tháng 10 năm 2026. [[focus:m2]]Chợ dự án ra mắt sau đó, vào ngày 26 tháng 10. [[focus:m3]]Và từ ngày 14 tháng 11, một tác nhân lập trình AI có thể xuất bản ứng dụng qua MCP, với sự xác nhận của chủ cửa hàng. Sản phẩm hiện là một MVP, chưa có cửa hàng trả phí nào: vòng gọi vốn này tài trợ cho những cửa hàng trả phí đầu tiên.',
     ],
-    source: 'Nhật ký phát hành RotexAI · số liệu sử dụng sẽ được cập nhật sau',
+    source: 'Nhật ký phát hành RotexAI · trước ra mắt, chưa có cửa hàng trả phí',
   },
 
   team: {
@@ -367,16 +371,16 @@ export const vi: Content = {
       { amount: 30, label: 'Dự phòng' },
     ],
     milestones: [
-      { when: 'ĐẾN THÁNG 2', what: '[Cột mốc đầu tiên]' },
-      { when: 'ĐẾN THÁNG 4', what: '[Cột mốc thứ hai]' },
-      { when: 'ĐẾN THÁNG 6', what: '[N cửa hàng trả phí]' },
+      { when: 'ĐẾN THÁNG 2', what: '5 cửa hàng thí điểm tự vận hành ứng dụng riêng' },
+      { when: 'ĐẾN THÁNG 4', what: 'Những cửa hàng đầu tiên dùng gói trả phí' },
+      { when: 'ĐẾN THÁNG 6', what: '20 cửa hàng trả phí' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
       'Chúng tôi đang gọi vốn [[focus:total]]150 triệu đồng. Đó là sáu tháng để chứng minh điều này. Trong đó, [[focus:f0]]60 triệu đồng là quỹ duy trì cho người sáng lập, với mức 10 triệu đồng mỗi tháng.',
       '[[focus:f1]]30 triệu đồng dành cho những khách hàng đầu tiên.',
       '[[focus:f2]]30 triệu đồng chi cho hạ tầng, với mức 5 triệu đồng mỗi tháng.',
-      '[[focus:f3]]Và 30 triệu đồng được giữ lại làm dự phòng. [[focus:none]]Để trao đổi thêm, quý vị có thể gửi email đến contact@rotexai.com, hoặc truy cập investor.rotexai.com. Xin cảm ơn quý vị đã lắng nghe.',
+      '[[focus:f3]]Và 30 triệu đồng được giữ lại làm dự phòng. [[focus:none]]Mục tiêu: năm cửa hàng thí điểm vào tháng thứ hai, những gói trả phí đầu tiên vào tháng thứ tư, và hai mươi cửa hàng trả phí vào tháng thứ sáu. Để trao đổi thêm, quý vị có thể gửi email đến contact@rotexai.com, hoặc truy cập investor.rotexai.com. Xin cảm ơn quý vị đã lắng nghe.',
     ],
     source: 'contact@rotexai.com · investor.rotexai.com',
   },

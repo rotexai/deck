@@ -267,36 +267,36 @@ export const en = {
     kicker: 'Business model',
     headline: 'Each shop pays for *its own app*.',
     cards: [
-      { title: 'Price per shop', value: '[Price per shop]', body: '[What the plan includes]' },
-      { title: 'Billing', value: '[Billing period]', body: 'Plans are billed in the portal; a plan starts once its first invoice is paid.' },
-      { title: 'Marketplace templates', value: '[Template revenue share]', body: 'Owners can start from a published project and adapt it.' },
+      { title: 'Price per shop', value: '299,000 to 1,199,000 ₫ a month', body: 'A free plan to try it; Plus, Gold and Diamond add projects, team seats and AI requests.' },
+      { title: 'Billing', value: 'Monthly, in VND', body: 'Plans are billed in the portal; a plan starts once its first invoice is paid.' },
+      { title: 'Marketplace templates', value: 'Free while we grow', body: 'Owners start from a published project and adapt it. Paid templates and a revenue share come later.' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'The model is simple: [[focus:card0]]each shop pays for its own app. [[focus:card1]]Plans are billed in the portal, and a plan starts once its first invoice is paid. [[focus:card2]]Owners can also start from a published project in the marketplace and adapt it.',
+      'The model is simple: [[focus:card0]]each shop pays for its own app, from 299,000 to 1,199,000 dong a month, with a free plan to try it. [[focus:card1]]Plans are billed monthly in the portal, and a plan starts once its first invoice is paid. [[focus:card2]]Owners can also start from a published project in the marketplace and adapt it. Templates are free for now; paid templates come later.',
     ],
-    source: 'Prices and terms are placeholders until they are set',
+    source: 'Prices from the live RotexAI plan catalog: Free, Plus, Gold and Diamond, billed monthly in VND',
   },
 
   traction: {
     kicker: 'Traction',
     headline: 'Live in production *today*.',
     milestones: [
-      { date: '[date]', title: 'Portal', body: 'Describe, check the plan, build and run the app' },
+      { date: 'May 2026', title: 'Portal', body: 'Describe, check the plan, build and run the app' },
       { date: '19 Oct 2026', title: 'Team access', body: 'Read, write, run and delete rights per object' },
       { date: '26 Oct 2026', title: 'Marketplace', body: 'Start from a published project' },
       { date: '14 Nov 2026', title: 'Publish over MCP', body: 'A coding agent publishes an app; the owner confirms' },
     ],
     metrics: [
-      { label: 'Shops using it', value: '[numbers]' },
-      { label: 'Apps built', value: '[numbers]' },
-      { label: 'Monthly revenue', value: '[numbers]' },
+      { label: 'Stage', value: 'MVP, live' },
+      { label: 'Paying shops', value: 'Pre-launch' },
+      { label: 'Monthly revenue', value: 'Pre-revenue' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'RotexAI is live in production today. [[focus:m0]]In the portal, an owner describes the shop, checks the plan, then builds and runs the app. [[focus:m1]]Team access, with read, write, run and delete rights per object, shipped on 19 October 2026. [[focus:m2]]The marketplace followed on 26 October. [[focus:m3]]And since 14 November, a coding agent can publish an app over MCP, with the owner confirming.',
+      'RotexAI is live in production today. [[focus:m0]]Since May 2026, in the portal, an owner describes the shop, checks the plan, then builds and runs the app. [[focus:m1]]Team access, with read, write, run and delete rights per object, shipped on 19 October 2026. [[focus:m2]]The marketplace followed on 26 October. [[focus:m3]]And since 14 November, a coding agent can publish an app over MCP, with the owner confirming. The product is an MVP with no paying shops yet: this round funds the first ones.',
     ],
-    source: 'RotexAI production release log · usage numbers to come',
+    source: 'RotexAI production release log · pre-launch, no paying shops yet',
   },
 
   team: {
@@ -331,16 +331,16 @@ export const en = {
       { amount: 30, label: 'Reserve' },
     ],
     milestones: [
-      { when: 'BY MONTH 2', what: '[First milestone]' },
-      { when: 'BY MONTH 4', what: '[Second milestone]' },
-      { when: 'BY MONTH 6', what: '[N paying shops]' },
+      { when: 'BY MONTH 2', what: '5 pilot shops running their own app' },
+      { when: 'BY MONTH 4', what: 'First shops on a paid plan' },
+      { when: 'BY MONTH 6', what: '20 paying shops' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
       'We are raising [[focus:total]]150 million dong: six months to prove it. [[focus:f0]]60 million is founder runway, at 10 million a month.',
       '[[focus:f1]]30 million goes to the first customers.',
       '[[focus:f2]]30 million covers infrastructure, at 5 million a month.',
-      '[[focus:f3]]And 30 million is held in reserve. [[focus:none]]To talk, write to contact@rotexai.com, or visit investor.rotexai.com. Thank you for listening.',
+      '[[focus:f3]]And 30 million is held in reserve. [[focus:none]]The goal: five pilot shops by month two, the first paid plans by month four, and twenty paying shops by month six. To talk, write to contact@rotexai.com, or visit investor.rotexai.com. Thank you for listening.',
     ],
     source: 'contact@rotexai.com · investor.rotexai.com',
   },
