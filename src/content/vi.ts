@@ -11,6 +11,8 @@ export const vi: Content = {
     nav: 'Trang',
     prev: 'Trước',
     next: 'Tiếp theo',
+    // The PDF button next to Script downloads the handout in the language on screen.
+    download: 'Tải bài thuyết trình dưới dạng PDF',
     narrator: {
       listen: 'Nghe · khoảng {min} phút',
       play: 'Phát bài thuyết trình bằng giọng AI',

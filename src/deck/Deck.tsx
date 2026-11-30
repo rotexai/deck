@@ -7,6 +7,7 @@ import { useReducedMotion } from './motion'
 import { useCoach } from './coach'
 import { useCueFx } from './cueFx'
 import { CoachMark, PlayButton, ScriptPanel, ScriptToggle } from './Narration'
+import { DownloadButton } from './Download'
 import { Narrator, NarratorContext } from './narrator'
 import { indexFromHash, KEYS_NEXT, KEYS_PREV, next, pad2, prev, type Pos } from './nav'
 import { usePhone, useRevealScroll, useTouchNav } from './phone'
@@ -211,6 +212,7 @@ export function Deck({ slides = SLIDES }: { slides?: SlideDef[] }) {
   const controls = (
     <div className="deck-controls" data-coach={coach || undefined}>
       <ScriptToggle open={script} onToggle={() => setScript((o) => !o)} coach={coach} />
+      <DownloadButton />
       <span className="coach-anchor">
         <PlayButton wide={view.pos.index === 0} coach={coach} />
         {coach && <CoachMark wide={view.pos.index === 0 && !played} />}

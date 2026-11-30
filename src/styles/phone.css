@@ -26,8 +26,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 [data-phone] .deck-btn { height: 44px; min-width: 44px; gap: 6px; padding: 0 12px 0 10px; font-size: 12px; letter-spacing: 0.02em; }
 [data-phone] .deck-icon { width: 20px; height: 20px; }
-[data-phone] .script-btn { width: 44px; margin-right: auto; padding: 0; }
-[data-phone] .script-btn > span { display: none; }
+[data-phone] .script-btn, [data-phone] .pdf-btn { width: 44px; padding: 0; }
+[data-phone] .script-btn > span, [data-phone] .pdf-btn > span { display: none; }
+/* Script and PDF on the left, Play and EN/VI on the right. While the title slide's Listen pill shows, PDF steps
+   aside so the pill keeps its full text at 360px; it is back from slide 2 or once Listen is pressed. */
+[data-phone] .pdf-btn { margin-right: auto; }
+[data-phone] .deck-controls:has(.play-btn[data-pill]) .pdf-btn { display: none; }
+[data-phone] .deck-controls:has(.play-btn[data-pill]) .script-btn { margin-right: auto; }
 [data-phone] .coach-anchor { min-width: 0; }
 [data-phone] .play-btn { width: 44px; padding: 0; }
 [data-phone] .play-btn[data-pill] { width: auto; max-width: 100%; gap: 4px; padding: 0 10px 0 8px; }

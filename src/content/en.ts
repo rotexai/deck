@@ -16,6 +16,8 @@ export const en = {
     nav: 'Slides',
     prev: 'Previous',
     next: 'Next',
+    // The PDF button next to Script downloads the handout in the language on screen.
+    download: 'Download the deck as a PDF',
     // Narrated investor view (spec 261117): play button, script sidebar, AI-voice disclosure.
     narrator: {
       listen: 'Listen · about {min} min',

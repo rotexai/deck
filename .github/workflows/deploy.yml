@@ -37,6 +37,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The Download button serves these: the ?print handout as a PDF, one per language.
+      - name: Render the PDFs
+        run: npm run pdf
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

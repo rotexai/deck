@@ -145,6 +145,8 @@ p, h1, h2, blockquote, figure, ol { margin: 0; }
 .deck-btn:hover, .deck-btn[data-on] { border-color: var(--s-accent); color: var(--s-fg); }
 .deck-btn:focus-visible { outline: 3px solid var(--s-accent); outline-offset: 4px; }
 .play-btn { padding: 0; width: 52px; }
+/* Download (PDF): an <a> styled as a control; the PDF matches the language on screen. */
+.pdf-btn { text-decoration: none; }
 .play-btn[data-status='playing'] { border-color: var(--s-accent); color: var(--s-fg); }
 /* Title slide, before the first play: a filled "Listen · about N min" pill (R15). */
 .play-btn[data-pill] { width: auto; padding: 0 24px 0 18px; color: var(--s-bg); background: var(--s-fg); border-color: var(--s-fg); }

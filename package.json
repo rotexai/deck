@@ -10,7 +10,8 @@
     "lint": "eslint . && node scripts/check-tokens.mjs && node scripts/contrast.mjs",
     "test": "vitest run",
     "preview": "vite preview",
-    "narrate": "node scripts/narrate.mjs"
+    "narrate": "node scripts/narrate.mjs",
+    "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4",

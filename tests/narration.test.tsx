@@ -64,10 +64,12 @@ describe('spec 261117 controls', () => {
     const controls = container.querySelector('.deck-controls') as HTMLElement
     const kids = [...controls.children].map((el) => el.className)
     expect(kids[0]).toContain('script-btn')
+    // The PDF download sits between Script and Play (owner 2026-11-30).
+    expect(kids[1]).toContain('pdf-btn')
     // Play sits in the coach-mark anchor (first-visit tip, owner 2026-11-17).
-    expect(kids[1]).toContain('coach-anchor')
-    expect(controls.children[1].firstElementChild?.className).toContain('play-btn')
-    expect(kids[2]).toContain('lang-switch')
+    expect(kids[2]).toContain('coach-anchor')
+    expect(controls.children[2].firstElementChild?.className).toContain('play-btn')
+    expect(kids[3]).toContain('lang-switch')
 
     const play = controls.querySelector('.play-btn') as HTMLButtonElement
     expect(play.textContent).toBe(`Listen · about ${manifest.minutes.en} min`)

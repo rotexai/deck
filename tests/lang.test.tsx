@@ -67,6 +67,25 @@ describe('language switch', () => {
     expect(window.location.search).toBe('')
   })
 
+  it('the PDF button downloads the deck in the language on screen, and print has no button', () => {
+    window.history.replaceState(null, '', '/#1')
+    render(
+      <LangProvider>
+        <Deck />
+      </LangProvider>,
+    )
+    const pdf = () => screen.getByRole('link', { name: /PDF/ })
+    expect(pdf().getAttribute('href')).toBe('/pdf/RotexAI-pitch-deck-en.pdf')
+    expect(pdf().getAttribute('aria-label')).toBe(en.deck.download)
+    act(() => void fireEvent.click(screen.getByRole('button', { name: en.deck.switchTo })))
+    expect(pdf().getAttribute('href')).toBe('/pdf/RotexAI-pitch-deck-vi.pdf')
+    expect(pdf().getAttribute('aria-label')).toBe(vi.deck.download)
+    act(() => void fireEvent.click(screen.getByRole('button', { name: vi.deck.switchTo })))
+
+    const { container } = render(<PrintDeck />)
+    expect(container.querySelector('.pdf-btn')).toBeNull()
+  })
+
   it('starts in Vietnamese from ?lang=vi, with Vietnamese number format', () => {
     media.reduced = true
     window.history.replaceState(null, '', '/?lang=vi#4')
