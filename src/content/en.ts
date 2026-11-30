@@ -318,29 +318,29 @@ export const en = {
 
   ask: {
     kicker: 'The ask · Pre-seed',
-    headline: '*150 million VND* buys six months to prove it.',
-    barLabel: 'Use of funds: founder runway 60M, first customers 30M, infrastructure 30M, reserve 30M VND',
+    headline: '*500 million VND* buys twelve months to prove it.',
+    barLabel: 'Use of funds: founder runway 144M, winning customers 162M, infrastructure 108M, legal and reserve 86M VND',
     totalLabel: 'Total',
     unit: 'M VND',
     // Unit after each use-of-funds amount.
     amountUnit: 'M',
     funds: [
-      { amount: 60, label: 'Founder runway, 10M a month' },
-      { amount: 30, label: 'First customers' },
-      { amount: 30, label: 'Infrastructure, 5M a month' },
-      { amount: 30, label: 'Reserve' },
+      { amount: 144, label: 'Founder runway, 12M a month' },
+      { amount: 162, label: 'Winning customers: ads, onboarding, sales' },
+      { amount: 108, label: 'Servers, AI and tools, 9M a month' },
+      { amount: 86, label: 'Legal and reserve' },
     ],
     milestones: [
       { when: 'BY MONTH 2', what: '5 pilot shops running their own app' },
-      { when: 'BY MONTH 4', what: 'First shops on a paid plan' },
       { when: 'BY MONTH 6', what: '20 paying shops' },
+      { when: 'BY MONTH 12', what: '60 paying shops, ready for a seed round' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'We are raising [[focus:total]]150 million dong: six months to prove it. [[focus:f0]]60 million is founder runway, at 10 million a month.',
-      '[[focus:f1]]30 million goes to the first customers.',
-      '[[focus:f2]]30 million covers infrastructure, at 5 million a month.',
-      '[[focus:f3]]And 30 million is held in reserve. [[focus:none]]The goal: five pilot shops by month two, the first paid plans by month four, and twenty paying shops by month six. To talk, write to contact@rotexai.com, or visit investor.rotexai.com. Thank you for listening.',
+      'We are raising [[focus:total]]500 million dong: twelve months to prove it. [[focus:f0]]144 million is founder runway, at 12 million a month.',
+      '[[focus:f1]]162 million goes to winning customers: ads, onboarding the pilot shops, and a part-time salesperson from month four.',
+      '[[focus:f2]]108 million covers servers, AI and tools, at about 9 million a month.',
+      '[[focus:f3]]And 86 million covers legal and accounting, with 61 million held in reserve. [[focus:none]]The goal: five pilot shops by month two, twenty paying shops by month six, and sixty by month twelve, ready for a seed round. To talk, write to contact@rotexai.com, or visit investor.rotexai.com. Thank you for listening.',
     ],
     source: 'contact@rotexai.com · investor.rotexai.com',
   },

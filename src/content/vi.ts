@@ -358,29 +358,29 @@ export const vi: Content = {
 
   ask: {
     kicker: 'Gọi vốn · Vòng pre-seed',
-    headline: '*150 triệu*, sáu tháng để chứng minh.',
+    headline: '*500 triệu*, mười hai tháng để chứng minh.',
     barLabel:
-      'Sử dụng vốn: lương nhà sáng lập 60 triệu, khách hàng đầu tiên 30 triệu, hạ tầng 30 triệu, dự phòng 30 triệu đồng',
+      'Sử dụng vốn: chi phí sinh hoạt nhà sáng lập 144 triệu, thu hút khách hàng 162 triệu, hạ tầng 108 triệu, pháp lý và dự phòng 86 triệu đồng',
     totalLabel: 'Tổng',
     unit: ' triệu đồng',
     amountUnit: ' tr',
     funds: [
-      { amount: 60, label: 'Lương nhà sáng lập, 10 triệu mỗi tháng' },
-      { amount: 30, label: 'Khách hàng đầu tiên' },
-      { amount: 30, label: 'Hạ tầng, 5 triệu mỗi tháng' },
-      { amount: 30, label: 'Dự phòng' },
+      { amount: 144, label: 'Sinh hoạt nhà sáng lập, 12 triệu mỗi tháng' },
+      { amount: 162, label: 'Thu hút khách hàng: quảng cáo, hướng dẫn, bán hàng' },
+      { amount: 108, label: 'Máy chủ, AI và công cụ, 9 triệu mỗi tháng' },
+      { amount: 86, label: 'Pháp lý và dự phòng' },
     ],
     milestones: [
       { when: 'ĐẾN THÁNG 2', what: '5 cửa hàng thí điểm tự vận hành ứng dụng riêng' },
-      { when: 'ĐẾN THÁNG 4', what: 'Những cửa hàng đầu tiên dùng gói trả phí' },
       { when: 'ĐẾN THÁNG 6', what: '20 cửa hàng trả phí' },
+      { when: 'ĐẾN THÁNG 12', what: '60 cửa hàng trả phí, sẵn sàng cho vòng seed' },
     ],
     // Narration (spec 261117): one line per step, read by the AI voice and shown in the script sidebar.
     narration: [
-      'Chúng tôi đang gọi vốn [[focus:total]]150 triệu đồng. Đó là sáu tháng để chứng minh điều này. Trong đó, [[focus:f0]]60 triệu đồng là quỹ duy trì cho người sáng lập, với mức 10 triệu đồng mỗi tháng.',
-      '[[focus:f1]]30 triệu đồng dành cho những khách hàng đầu tiên.',
-      '[[focus:f2]]30 triệu đồng chi cho hạ tầng, với mức 5 triệu đồng mỗi tháng.',
-      '[[focus:f3]]Và 30 triệu đồng được giữ lại làm dự phòng. [[focus:none]]Mục tiêu: năm cửa hàng thí điểm vào tháng thứ hai, những gói trả phí đầu tiên vào tháng thứ tư, và hai mươi cửa hàng trả phí vào tháng thứ sáu. Để trao đổi thêm, quý vị có thể gửi email đến contact@rotexai.com, hoặc truy cập investor.rotexai.com. Xin cảm ơn quý vị đã lắng nghe.',
+      'Chúng tôi đang gọi vốn [[focus:total]]500 triệu đồng. Đó là mười hai tháng để chứng minh điều này. [[focus:f0]]144 triệu đồng là quỹ duy trì cho người sáng lập, với mức 12 triệu đồng mỗi tháng.',
+      '[[focus:f1]]162 triệu đồng dành để thu hút khách hàng: quảng cáo, hướng dẫn các cửa hàng thí điểm, và nhân viên bán hàng bán thời gian từ tháng thứ tư.',
+      '[[focus:f2]]108 triệu đồng chi cho máy chủ, AI và công cụ, với mức khoảng 9 triệu đồng mỗi tháng.',
+      '[[focus:f3]]Và 86 triệu đồng chi cho pháp lý và kế toán, trong đó 61 triệu đồng được giữ lại làm dự phòng. [[focus:none]]Mục tiêu: năm cửa hàng thí điểm đến tháng thứ hai, hai mươi cửa hàng trả phí đến tháng thứ sáu, và sáu mươi cửa hàng đến tháng thứ mười hai, sẵn sàng cho vòng seed. Để trao đổi thêm, quý vị có thể gửi email đến contact@rotexai.com, hoặc truy cập investor.rotexai.com. Xin cảm ơn quý vị đã lắng nghe.',
     ],
     source: 'contact@rotexai.com · investor.rotexai.com',
   },

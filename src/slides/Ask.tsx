@@ -8,7 +8,7 @@ import type { SlideProps } from '../deck/types'
 
 const SUM = en.ask.funds.reduce((a, f) => a + f.amount, 0)
 
-/** R28: four steps fill the bar one use of funds each, then the milestones; the total counts to 150M on the last. */
+/** R28: four steps fill the bar one use of funds each, then the milestones; the total counts to the round's total on the last. */
 export function AskSlide({ step, still }: SlideProps) {
   const c = useContent().ask
   const funds = c.funds
